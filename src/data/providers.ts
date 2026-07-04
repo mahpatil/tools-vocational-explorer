@@ -51,11 +51,11 @@ export const PROVIDERS: Provider[] = [
   },
   {
     id: 'bca',
-    name: 'Berkshire College of Agriculture',
+    name: 'Berkshire College of Agriculture (BCA)',
     shortName: 'BCA',
     emoji: '🌾',
     location: 'Maidenhead, Berkshire',
-    description: 'The UK\'s leading land-based college, set on a working farm with real animals, greenhouses, commercial kitchen gardens and wildlife habitats.',
+    description: 'The UK\'s leading land-based college, set on a working farm with real animals, greenhouses, commercial kitchen gardens and wildlife habitats. BCA is part of The Windsor Forest Colleges Group (since August 2022), alongside Langley, Strode\'s and Windsor colleges.',
     highlights: [
       'Set on a 400-acre working farm',
       'Over 100 species of animals on campus',
@@ -93,7 +93,7 @@ export const PROVIDERS: Provider[] = [
     location: 'UK-wide & locally',
     description: 'Apprenticeships let you earn a salary, gain a nationally recognised qualification and get real work experience — all at the same time. No student debt, ever.',
     highlights: [
-      'Earn from day 1 — minimum £7.55/hr, often much more',
+      'Earn from day 1 — minimum £8.00/hr (from April 2026), often much more',
       'Employer and government pay 100% of training costs',
       'Available from Level 2 (GCSE equivalent) to Level 7 (Masters)',
       'Over 1,500 job roles available as apprenticeships',

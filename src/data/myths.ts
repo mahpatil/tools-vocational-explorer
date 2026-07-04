@@ -31,8 +31,8 @@ export const MYTHS: Myth[] = [
   {
     id: 'myth-4',
     myth: 'Apprentices barely earn anything',
-    truth: 'The minimum is £7.55/hr — but many employers pay much more. An electrical apprentice at a good employer might earn £14–18k in year 1, rising rapidly as skills grow.',
-    source: 'National Apprenticeship Service, 2024',
+    truth: 'The minimum is £8.00/hr (from April 2026) — but many employers pay much more. An electrical apprentice at a good employer might earn £14–18k in year 1, rising rapidly as skills grow.',
+    source: 'National Apprenticeship Service / GOV.UK, 2026',
     emoji: '💷',
   },
   {
