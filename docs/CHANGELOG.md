@@ -4,6 +4,26 @@
 
 ---
 
+## v1.0.3 — Calculator Methodology Drawer (2026-07-04) ✅ SHIPPED
+
+**Commits:** `0e6b3bb` → `666894d`
+
+**Added**
+- `src/components/calculator/EarnCalculator.tsx` — `MethodologyDrawer` component: Framer Motion spring bottom sheet triggered by a muted-grey "ⓘ How are these figures calculated?" link placed directly below the year-comparison slider
+- Drawer content: sector caveat disclaimer, per-pathway methodology cards (coloured left border), £53k debt breakdown, UK student loan explainer (no credit impact, income threshold, 40-year write-off)
+
+**Changed**
+- `src/components/calculator/EarnCalculator.tsx` — corrected Apprenticeship Year 1 wage £13k → £14k; T-Level Year 3 entry salary £19k → £20k (both per UK 2024 benchmarks)
+- Callout footer copy updated: "electrical/engineering/care sector data" → "UK benchmarks — actual earnings vary by sector"
+
+**Tests:** build clean, deployed to Vercel production
+
+**Deferred (non-blocking)**
+- Real photos for Plant or Weed (emojis still in place)
+- Provider application links
+
+---
+
 ## v1.0.2 — Data Corrections (2026-07-04) ✅ SHIPPED
 
 **Commits:** `c534023`

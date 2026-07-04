@@ -98,6 +98,20 @@ Toggle via the sun/moon button in the header. Preference persists to `localStora
 
 ---
 
+## Earn Calculator — Methodology & Figures
+
+The "ⓘ How are these figures calculated?" link beneath the Year slider opens a bottom sheet drawer explaining every number in the calculator:
+
+- **Apprenticeship** — £14,000 Year 1 training wage rising to ~£30,000 by Year 5 (Level 3/4 benchmarks)
+- **T-Level → Job** — £0 in Years 1–2 (unpaid 45-day placement included), £20,000 entry-level from Year 3
+- **A-Levels → University** — £0 through study, £28,000 graduate starting salary in Year 5
+- **£53,000 debt** — three years tuition (£9,250/yr) + average maintenance loan
+- **Student loan note** — does not affect credit score; income-contingent repayment above threshold; written off after 40 years
+
+The drawer is a Framer Motion spring bottom sheet. On desktop the backdrop click dismisses it.
+
+---
+
 ## Data accuracy
 
 All content in `src/data/` reflects the following verified sources:
