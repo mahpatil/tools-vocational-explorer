@@ -21,12 +21,15 @@ const FILTERS: { value: Filter; label: string; emoji: string }[] = [
   { value: 'care', label: CATEGORY_LABELS.care, emoji: CATEGORY_EMOJIS.care },
   { value: 'creative', label: CATEGORY_LABELS.creative, emoji: CATEGORY_EMOJIS.creative },
   { value: 'sport', label: CATEGORY_LABELS.sport, emoji: CATEGORY_EMOJIS.sport },
+  { value: 'hospitality', label: CATEGORY_LABELS.hospitality, emoji: CATEGORY_EMOJIS.hospitality },
 ];
 
 export default function CourseExplorer({ shortlistIds, onToggleShortlist, onBack, backLabel = 'Home' }: CourseExplorerProps) {
   const [filter, setFilter] = useState<Filter>('all');
 
-  const filtered = filter === 'all' ? COURSES : COURSES.filter(c => c.category === filter);
+  const filtered = filter === 'all'
+    ? COURSES
+    : COURSES.filter(c => c.category === filter || c.allCategories);
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
@@ -56,7 +59,7 @@ export default function CourseExplorer({ shortlistIds, onToggleShortlist, onBack
       </div>
 
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
-        Showing {filtered.length} course{filtered.length !== 1 ? 's' : ''}
+        Showing {filtered.length} item{filtered.length !== 1 ? 's' : ''}
       </p>
 
       <motion.div

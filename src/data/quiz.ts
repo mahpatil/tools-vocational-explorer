@@ -4,7 +4,8 @@ export type Category =
   | 'digital'
   | 'care'
   | 'creative'
-  | 'sport';
+  | 'sport'
+  | 'hospitality';
 
 export const CATEGORY_LABELS: Record<Category, string> = {
   trades: 'Trades & Engineering',
@@ -13,6 +14,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   care: 'Care & Health',
   creative: 'Creative & Beauty',
   sport: 'Sport & Active',
+  hospitality: 'Hospitality & Food',
 };
 
 export const CATEGORY_EMOJIS: Record<Category, string> = {
@@ -22,6 +24,7 @@ export const CATEGORY_EMOJIS: Record<Category, string> = {
   care: '❤️',
   creative: '✂️',
   sport: '🏅',
+  hospitality: '🍽️',
 };
 
 export const CATEGORY_COLORS: Record<Category, string> = {
@@ -31,6 +34,7 @@ export const CATEGORY_COLORS: Record<Category, string> = {
   care: 'bg-rose-500',
   creative: 'bg-purple-500',
   sport: 'bg-cyan-500',
+  hospitality: 'bg-orange-500',
 };
 
 export const CATEGORY_GRADIENTS: Record<Category, string> = {
@@ -40,6 +44,7 @@ export const CATEGORY_GRADIENTS: Record<Category, string> = {
   care: 'from-rose-400 to-pink-600',
   creative: 'from-purple-400 to-violet-600',
   sport: 'from-cyan-400 to-teal-600',
+  hospitality: 'from-orange-400 to-amber-600',
 };
 
 export interface QuizOption {

@@ -10,7 +10,7 @@ interface QuizProps {
 export default function Quiz({ onComplete, onBack }: QuizProps) {
   const [current, setCurrent] = useState(0);
   const [scores, setScores] = useState<Record<Category, number>>({
-    trades: 0, agriculture: 0, digital: 0, care: 0, creative: 0, sport: 0,
+    trades: 0, agriculture: 0, digital: 0, care: 0, creative: 0, sport: 0, hospitality: 0,
   });
   const [direction, setDirection] = useState(1);
   // Ref-based guard: blocks clicks while Framer Motion exit animation is in DOM.
