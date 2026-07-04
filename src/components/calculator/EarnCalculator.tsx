@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 interface EarnCalculatorProps {
@@ -13,7 +13,7 @@ const PATHS = [
     emoji: '⭐',
     color: '#22c55e',
     description: 'Earn from day one, no student debt',
-    earnings: [13000, 18000, 22000, 26000, 30000],
+    earnings: [14000, 18000, 22000, 26000, 30000],
     debt: 0,
   },
   {
@@ -22,7 +22,7 @@ const PATHS = [
     emoji: '📋',
     color: '#3b82f6',
     description: '2 years T-Level, then employment',
-    earnings: [0, 0, 19000, 23000, 27000],
+    earnings: [0, 0, 20000, 23000, 27000],
     debt: 0,
   },
   {
@@ -49,8 +49,110 @@ const CUMULATIVE = YEARS.map((_, i) =>
   PATHS.map(p => p.earnings.slice(0, i + 1).reduce((a, b) => a + b, 0))
 );
 
+function MethodologyDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return (
+    <AnimatePresence>
+      {open && (
+        <>
+          {/* Backdrop */}
+          <motion.div
+            key="backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 bg-black/40 z-40"
+            onPointerDown={onClose}
+          />
+          {/* Bottom sheet */}
+          <motion.div
+            key="drawer"
+            initial={{ y: '100%' }}
+            animate={{ y: 0 }}
+            exit={{ y: '100%' }}
+            transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+            className="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-gray-900 rounded-t-2xl shadow-2xl max-h-[80vh] overflow-y-auto"
+          >
+            {/* Drag handle */}
+            <div className="flex justify-center pt-3 pb-1">
+              <div className="w-10 h-1 rounded-full bg-gray-300 dark:bg-gray-700" />
+            </div>
+
+            <div className="px-5 pb-8 pt-2">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-base font-bold text-gray-900 dark:text-white">How are these figures calculated?</h2>
+                <button
+                  onPointerDown={onClose}
+                  className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-lg leading-none touch-manipulation p-1"
+                  aria-label="Close"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <p className="text-xs text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">
+                To help you compare these pathways fairly, our model uses standard UK benchmarks and averages.
+                Actual earnings depend heavily on the industry sector — technology and engineering typically
+                command higher starting salaries than hospitality or retail.
+              </p>
+
+              <div className="space-y-4">
+                <div className="border-l-4 border-green-400 pl-3">
+                  <p className="text-xs font-semibold text-gray-800 dark:text-gray-200 mb-1">⭐ Apprenticeship Pathway</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                    Assumes a Level 3 (Advanced) or Level 4 (Higher) Apprenticeship starting at a typical
+                    training wage of approximately £14,000 in Year 1, rising steadily to a qualified technician
+                    or associate salary of ~£30,000 by Year 5 as experience grows.
+                  </p>
+                </div>
+
+                <div className="border-l-4 border-blue-400 pl-3">
+                  <p className="text-xs font-semibold text-gray-800 dark:text-gray-200 mb-1">📋 T-Level → Job Pathway</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                    Assumes two years of full-time classroom study with an integrated, unpaid 45-day industry
+                    placement (explaining the £0 income for Years 1 and 2). This is followed by a transition
+                    into a full-time, entry-level industry role in Year 3 starting at ~£20,000.
+                  </p>
+                </div>
+
+                <div className="border-l-4 border-amber-400 pl-3">
+                  <p className="text-xs font-semibold text-gray-800 dark:text-gray-200 mb-1">🎓 A-Levels → University Pathway</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                    Assumes two years of full-time A-Level study followed by a standard three-year undergraduate
+                    degree. Income is modelled at £0 during study years (excluding part-time casual work).
+                    Year 5 assumes a typical UK graduate starting salary of £28,000.
+                  </p>
+                </div>
+
+                <div className="border-l-4 border-rose-400 pl-3">
+                  <p className="text-xs font-semibold text-gray-800 dark:text-gray-200 mb-1">💳 The £53,000 University Debt</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                    This figure is based on three years of standard tuition fees (£9,250 per year) combined
+                    with average maintenance loans to cover living costs.
+                  </p>
+                </div>
+
+                <div className="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-3">
+                  <p className="text-xs font-semibold text-blue-800 dark:text-blue-300 mb-1">ℹ️ A note on student loans</p>
+                  <p className="text-xs text-blue-700 dark:text-blue-400 leading-relaxed">
+                    Unlike commercial bank debt, UK student loans do <strong>not</strong> impact your credit score
+                    and are repaid as a percentage of your income — but only after you earn above the
+                    government-specified repayment threshold. If you never reach the threshold, or if the loan
+                    isn't paid off after 40 years, it is written off.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>
+  );
+}
+
 export default function EarnCalculator({ onBack }: EarnCalculatorProps) {
   const [selectedYear, setSelectedYear] = useState(4);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const yearIndex = selectedYear - 1;
   const totals = PATHS.map((p, pi) => ({
@@ -92,7 +194,7 @@ export default function EarnCalculator({ onBack }: EarnCalculatorProps) {
       </div>
 
       {/* Year selector */}
-      <div className="mb-6">
+      <div className="mb-2">
         <label className="text-sm font-medium text-gray-700 dark:text-gray-300 block mb-2">
           Compare at: Year {selectedYear}
         </label>
@@ -107,6 +209,17 @@ export default function EarnCalculator({ onBack }: EarnCalculatorProps) {
         <div className="flex justify-between text-xs text-gray-500 mt-1">
           {YEARS.map(y => <span key={y}>Year {y}</span>)}
         </div>
+      </div>
+
+      {/* Methodology link */}
+      <div className="mb-5 text-center">
+        <button
+          onPointerDown={() => setDrawerOpen(true)}
+          className="text-xs text-gray-400 dark:text-gray-500 hover:text-gray-500 dark:hover:text-gray-400 transition-colors touch-manipulation underline-offset-2 hover:underline"
+          aria-label="How are these figures calculated?"
+        >
+          ⓘ How are these figures calculated?
+        </button>
       </div>
 
       {/* Comparison cards */}
@@ -145,9 +258,11 @@ export default function EarnCalculator({ onBack }: EarnCalculatorProps) {
           }
         </p>
         <p className="text-sm text-green-700 dark:text-green-400 mt-1">
-          Figures are indicative ranges based on electrical/engineering/care sector data (2024).
+          Figures are indicative ranges based on UK benchmarks (2024). Actual earnings vary by sector.
         </p>
       </div>
+
+      <MethodologyDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </div>
   );
 }
