@@ -34,7 +34,7 @@ export default function App() {
   const shortlist = useShortlist();
   const [screen, setScreen] = useState<Screen>('home');
   const [quizScores, setQuizScores] = useState<Record<Category, number>>({
-    trades: 0, agriculture: 0, digital: 0, care: 0, creative: 0, sport: 0,
+    trades: 0, agriculture: 0, digital: 0, care: 0, creative: 0, sport: 0, hospitality: 0,
   });
   const [shortlistOpen, setShortlistOpen] = useState(false);
   const [explorerFrom, setExplorerFrom] = useState<Screen>('home');

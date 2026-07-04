@@ -13,6 +13,8 @@ export interface Course {
   popular: boolean;
   description: string;
   aiImpact?: string;
+  /** If true, this item appears under every category filter (not just its own) */
+  allCategories?: boolean;
 }
 
 export const COURSES: Course[] = [
@@ -21,7 +23,7 @@ export const COURSES: Course[] = [
     name: 'Electrical Installation',
     emoji: '⚡',
     category: 'trades',
-    level: 'T-Level / Level 3',
+    level: 'T-Level',
     duration: '2 years',
     providers: ['Farnborough College of Technology', 'Reading College'],
     dayInLife: [
@@ -31,15 +33,15 @@ export const COURSES: Course[] = [
     ],
     salary: 'Starting £22–28k, experienced £35–55k+',
     popular: true,
-    description: 'Learn to install, test and maintain electrical systems in homes, commercial buildings and industry. One of the highest-demand trades in the UK.',
-    aiImpact: 'LLMs draft quotes & certificates from voice notes; agents autonomously schedule fault repairs',
+    description: 'College-based T-Level with a 45-day industry placement. Learn to install, test and maintain electrical systems in homes, commercial buildings and industry — one of the highest-demand trades in the UK. (See also: Electrician Apprenticeship for the work-based route.)',
+    aiImpact: 'LLMs draft quotes and certificates from voice notes; smart management software assists with job scheduling',
   },
   {
     id: 'electrical-apprenticeship',
     name: 'Electrician Apprenticeship',
     emoji: '🔌',
     category: 'trades',
-    level: 'Level 3 Apprenticeship',
+    level: 'Apprenticeship · Level 3',
     duration: '3–4 years',
     providers: ['Apprenticeship Scheme'],
     dayInLife: [
@@ -48,8 +50,8 @@ export const COURSES: Course[] = [
       'Working alongside a qualified mentor electrician',
     ],
     salary: 'Earn £12–18k training, £35k+ qualified',
-    popular: true,
-    description: 'Earn while you learn — complete your Level 3 qualification on the job. No student debt, real experience from the start.',
+    popular: false,
+    description: 'Work-based route: earn a wage from day one and complete your Level 3 qualification on the job. No student debt, real experience from the start. (See also: Electrical Installation T-Level for the college-based route.)',
     aiImpact: 'EV charge point installation demand is urgent across the UK right now',
   },
   {
@@ -84,9 +86,9 @@ export const COURSES: Course[] = [
       'Learning about sustainability and modern construction methods',
     ],
     salary: 'Starting £20–28k, site managers £45k+',
-    popular: true,
+    popular: false,
     description: 'The CITB projects the industry needs over 200,000 additional workers by 2028. Build the homes, schools and hospitals of the future.',
-    aiImpact: 'LLMs generate designs from client briefs; agentic AI coordinates subcontractors automatically',
+    aiImpact: 'LLMs generate design options from client briefs; AI tools assist with project planning and materials estimation',
   },
   {
     id: 'mechanical-engineering',
@@ -139,8 +141,8 @@ export const COURSES: Course[] = [
     ],
     salary: 'Starting £18–24k, experienced £35k+',
     popular: false,
-    description: 'As EVs take over, vehicle technicians with electric vehicle qualifications are in massive demand.',
-    aiImpact: 'EV diagnostics run entirely through AI software — old OBD tools are being replaced',
+    description: 'As EVs take over, vehicle technicians with electric vehicle qualifications are in increasing demand.',
+    aiImpact: 'EV-specific diagnostic software sits alongside standard OBD tools; EV-qualified technicians are in growing demand',
   },
   {
     id: 'agriculture',
@@ -156,9 +158,9 @@ export const COURSES: Course[] = [
       'Learning about precision agriculture and GPS-guided farming',
     ],
     salary: 'Starting £18–25k, farm managers £40k+',
-    popular: true,
+    popular: false,
     description: 'Modern farming uses drones, GPS and robotics. BCA is one of the UK\'s leading land-based colleges with its own working farm.',
-    aiImpact: 'LLM farm advisors answer crop questions in plain English; agents automate irrigation & ordering',
+    aiImpact: 'LLM farm advisors answer crop questions in plain English; automated irrigation systems respond to sensor data',
   },
   {
     id: 'animal-management',
@@ -174,9 +176,9 @@ export const COURSES: Course[] = [
       'Preparing for careers in zoos, wildlife parks, vets or conservation',
     ],
     salary: 'Starting £18–23k, specialist roles £30k+',
-    popular: true,
+    popular: false,
     description: 'Work with animals in zoos, wildlife parks, veterinary practices or conservation. BCA\'s animal centre houses over 100 species.',
-    aiImpact: 'AI cameras detect animal illness before visible symptoms appear',
+    aiImpact: 'AI cameras detect signs of animal illness before visible symptoms appear',
   },
   {
     id: 'horticulture',
@@ -194,14 +196,14 @@ export const COURSES: Course[] = [
     salary: 'Starting £18–24k, landscape managers £38k+',
     popular: false,
     description: 'From garden design to urban sustainability projects, horticulture is a growing green industry.',
-    aiImpact: 'AI-guided irrigation systems and urban greening planning tools are now standard',
+    aiImpact: 'AI-guided irrigation systems and urban greening planning tools are now widely used in the sector',
   },
   {
     id: 'hair-beauty',
     name: 'Hair & Beauty',
     emoji: '💇',
     category: 'creative',
-    level: 'Level 1 / Level 2 / Level 3',
+    level: 'Level 1–3',
     duration: '1–2 years',
     providers: ['Reading College', 'Farnborough College of Technology'],
     dayInLife: [
@@ -210,7 +212,7 @@ export const COURSES: Course[] = [
       'Building a client base and professional portfolio',
     ],
     salary: 'Starting £16–22k, senior stylists £30–45k',
-    popular: true,
+    popular: false,
     description: 'From classic barbering to advanced colour techniques, the hair and beauty industry is vibrant, creative and client-facing.',
     aiImpact: 'AI colour-matching apps and AR virtual try-on are now client expectations',
   },
@@ -237,7 +239,7 @@ export const COURSES: Course[] = [
     name: 'Creative Media Production',
     emoji: '🎬',
     category: 'creative',
-    level: 'Level 3 BTEC',
+    level: 'BTEC Level 3',
     duration: '2 years',
     providers: ['Bohunt Wokingham Sixth Form (BW6)', 'Reading College'],
     dayInLife: [
@@ -255,7 +257,7 @@ export const COURSES: Course[] = [
     name: 'Health & Social Care',
     emoji: '🏥',
     category: 'care',
-    level: 'T-Level / Level 3 BTEC',
+    level: 'T-Level / BTEC Level 3',
     duration: '2 years',
     providers: ['Reading College', 'Farnborough College of Technology', 'Bohunt Wokingham Sixth Form (BW6)'],
     dayInLife: [
@@ -266,7 +268,7 @@ export const COURSES: Course[] = [
     salary: 'Starting £20–26k, specialist nurses £35–55k',
     popular: true,
     description: 'The NHS and care sector desperately need skilled workers. A T-Level in Health includes 750+ hours of real placement experience.',
-    aiImpact: 'AI scribes write clinical notes from consultations; agents coordinate referrals automatically',
+    aiImpact: 'AI scribes write clinical notes from consultations; digital tools help coordinate referrals and care plans',
   },
   {
     id: 'childcare',
@@ -291,7 +293,7 @@ export const COURSES: Course[] = [
     name: 'Sports Coaching & Development',
     emoji: '⚽',
     category: 'sport',
-    level: 'Level 3 BTEC',
+    level: 'BTEC Level 3',
     duration: '2 years',
     providers: ['Bohunt Wokingham Sixth Form (BW6)', 'Reading College'],
     dayInLife: [
@@ -300,16 +302,16 @@ export const COURSES: Course[] = [
       'Organising and running community sports events',
     ],
     salary: 'Starting £18–24k, sports development officers £32k+',
-    popular: true,
+    popular: false,
     description: 'Turn your passion for sport into a career — coaching, fitness training, sports development or physiotherapy pathway.',
-    aiImpact: 'LLMs generate player reports & session plans; agents auto-adjust training loads from wearable data',
+    aiImpact: 'LLMs generate player reports and session plans; wearable data informs personalised training adjustments',
   },
   {
     id: 'sport-fitness',
     name: 'Sport & Exercise Science',
     emoji: '🏋️',
     category: 'sport',
-    level: 'Level 3 BTEC',
+    level: 'BTEC Level 3',
     duration: '2 years',
     providers: ['Bohunt Wokingham Sixth Form (BW6)'],
     dayInLife: [
@@ -338,14 +340,14 @@ export const COURSES: Course[] = [
     salary: 'Starting £24–32k, software developers £50k+',
     popular: true,
     description: 'T-Levels in Digital are equivalent to 3 A-levels. Tech skills are needed in every industry — healthcare, engineering, business.',
-    aiImpact: 'LLMs write & explain code; agentic AI systems are what digital professionals build and manage',
+    aiImpact: 'LLMs write and explain code; building and managing agentic AI systems is a core digital skill',
   },
   {
     id: 'business-btec',
     name: 'Business',
     emoji: '📊',
     category: 'digital',
-    level: 'Level 3 BTEC',
+    level: 'BTEC Level 3',
     duration: '2 years',
     providers: ['Bohunt Wokingham Sixth Form (BW6)', 'Farnborough College of Technology', 'Reading College'],
     dayInLife: [
@@ -354,9 +356,9 @@ export const COURSES: Course[] = [
       'Completing real project briefs from local businesses',
     ],
     salary: 'Starting £20–28k, business managers £45k+',
-    popular: true,
+    popular: false,
     description: 'A BTEC Business is accepted by most universities and leads to marketing, management, entrepreneurship or finance careers.',
-    aiImpact: 'LLMs draft strategies & board papers; sales agents autonomously manage pipeline follow-ups',
+    aiImpact: 'LLMs draft strategies and board papers; AI tools assist with sales pipeline management and data analysis',
   },
   {
     id: 'marketing-digital',
@@ -374,13 +376,13 @@ export const COURSES: Course[] = [
     salary: 'Starting £20–26k, digital marketers £38k+',
     popular: false,
     description: 'Every business needs digital marketing skills. Content creation, social media strategy, analytics — all learned from day one.',
-    aiImpact: 'Generative AI creates content at scale; agentic campaigns A/B test and optimise without manual tweaks',
+    aiImpact: 'Generative AI creates content at scale; A/B testing and campaign optimisation are increasingly automated',
   },
   {
     id: 'architecture-tech',
     name: 'Architecture Technology',
     emoji: '📐',
-    category: 'trades',
+    category: 'digital',
     level: 'T-Level',
     duration: '2 years',
     providers: ['Farnborough College of Technology'],
@@ -391,14 +393,14 @@ export const COURSES: Course[] = [
     ],
     salary: 'Starting £22–30k, senior architects £55k+',
     popular: false,
-    description: 'Combine creativity and technical skill to design the built environment. T-Level is equivalent to 3 A-levels.',
+    description: 'Combine creativity and technical skill to design the built environment. This design-focused T-Level is equivalent to 3 A-levels and uses industry CAD tools throughout.',
     aiImpact: 'Generative design AI creates hundreds of layout options — architects choose and refine',
   },
   {
     id: 'catering-hospitality',
     name: 'Catering & Hospitality',
     emoji: '👨‍🍳',
-    category: 'creative',
+    category: 'hospitality',
     level: 'Level 2 / Level 3',
     duration: '1–2 years',
     providers: ['Reading College', 'Farnborough College of Technology'],
@@ -426,8 +428,9 @@ export const COURSES: Course[] = [
       'No student debt — your employer and government pay the training fees',
     ],
     salary: 'Earn from day one, no tuition fees, no student debt',
-    popular: true,
-    description: 'Apprenticeships exist in 1,500+ job roles from engineering to law. You earn while you learn and get a nationally recognised qualification.',
+    popular: false,
+    description: 'Apprenticeships exist in 1,500+ job roles — from engineering and law to nursing and digital. You earn while you learn and gain a nationally recognised qualification.',
     aiImpact: 'Every sector now uses AI tools — apprentices learn them on the job from day one',
+    allCategories: true,
   },
 ];
