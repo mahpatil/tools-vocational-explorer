@@ -16,8 +16,13 @@ Key bugs fixed:
 
 Summary: Removed salary figures from course cards (unverified, money-centric). Fixed all back-button labels to show destination (← Home, ← Games, ← Quiz Results). Header Home link always visible on mobile.
 
+## v1.0.2 Data Corrections — ✅ Done (2026-07-04)
+
+Commits: `c534023`
+Summary: Corrected apprentice NMW from £7.55 → £8.00/hr (April 2026 statutory update) and updated BCA description to reflect its merger into Windsor Forest Colleges Group (August 2022).
+
 ## Next Up
 
-- Post-workshop: collect student feedback and iterate
+- Post-workshop (6 July 2026): collect student feedback and iterate
 - Potential: add real provider application links
 - Potential: swap emoji placeholders for real crop/plant photos in Plant or Weed

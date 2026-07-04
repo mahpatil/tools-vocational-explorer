@@ -95,3 +95,17 @@ Every screen has a contextual back button. Top-level tools (Quiz, Day in the Lif
 ## Dark mode
 
 Toggle via the sun/moon button in the header. Preference persists to `localStorage` across sessions.
+
+---
+
+## Data accuracy
+
+All content in `src/data/` reflects the following verified sources:
+
+| Fact | Value | Source |
+|------|-------|--------|
+| Apprentice NMW | £8.00/hr (from April 2026) | [GOV.UK](https://www.gov.uk/national-minimum-wage-rates) |
+| Berkshire College of Agriculture | Part of Windsor Forest Colleges Group since August 2022 | Windsor Forest Colleges Group |
+| Reading College | Part of Activate Learning (also operates Bracknell & Wokingham) | Activate Learning |
+
+To update data, edit the relevant file in `src/data/` and redeploy with `vercel --prod`.

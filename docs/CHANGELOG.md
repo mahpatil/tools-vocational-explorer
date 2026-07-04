@@ -4,6 +4,20 @@
 
 ---
 
+## v1.0.2 — Data Corrections (2026-07-04) ✅ SHIPPED
+
+**Commits:** `c534023`
+
+**Changed**
+- `src/data/myths.ts` — updated apprentice NMW from £7.55/hr to £8.00/hr (from April 2026); source updated to GOV.UK 2026
+- `src/data/providers.ts` — updated apprentice highlights bullet to £8.00/hr; updated BCA description to reflect Windsor Forest Colleges Group merger (August 2022)
+
+**Deferred (non-blocking)**
+- Real photos for Plant or Weed (emojis still in place)
+- Provider application links
+
+---
+
 ## v1.0.1 — UX Polish (2026-06-30) ✅ SHIPPED
 
 **Changed**
