@@ -21,6 +21,11 @@ Summary: Removed salary figures from course cards (unverified, money-centric). F
 Commits: `c534023`
 Summary: Corrected apprentice NMW from £7.55 → £8.00/hr (April 2026 statutory update) and updated BCA description to reflect its merger into Windsor Forest Colleges Group (August 2022).
 
+## v1.0.3 Calculator Methodology Drawer — ✅ Done (2026-07-04)
+
+Commits: `0e6b3bb` → `666894d`
+Summary: Added "ⓘ How are these figures calculated?" bottom sheet drawer to the Earn Calculator with full per-pathway methodology, student loan explainer, and sector caveat. Also corrected Apprenticeship Year 1 wage to £14k and T-Level Year 3 entry salary to £20k.
+
 ## Next Up
 
 - Post-workshop (6 July 2026): collect student feedback and iterate
